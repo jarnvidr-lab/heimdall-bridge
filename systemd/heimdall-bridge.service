@@ -1,0 +1,23 @@
+[Unit]
+Description=Heimdall Memory Bridge (local API to MCP memory)
+After=network.target
+Wants=network.target
+
+[Service]
+EnvironmentFile=/etc/sysconfig/heimdall-bridge.env
+WorkingDirectory=/srv/heimdall-bridge
+ExecStart=/srv/heimdall-bridge/venv/bin/uvicorn app.bridge:app --host ${LISTEN} --port ${PORT}
+Restart=on-failure
+User=root
+Group=root
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/srv/heimdall-bridge
+PrivateTmp=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+PrivateDevices=yes
+
+[Install]
+WantedBy=multi-user.target

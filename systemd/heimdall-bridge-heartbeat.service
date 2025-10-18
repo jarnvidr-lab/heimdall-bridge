@@ -1,0 +1,6 @@
+[Unit]
+Description=Heimdall Bridge Heartbeat -> /timeline
+
+[Service]
+Type=oneshot
+ExecStart=/srv/heimdall-bridge/scripts/heartbeat.sh

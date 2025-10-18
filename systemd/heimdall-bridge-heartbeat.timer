@@ -1,0 +1,10 @@
+[Unit]
+Description=Heimdall Bridge Heartbeat (every 30 minutes)
+
+[Timer]
+OnBootSec=2m
+OnUnitActiveSec=30m
+Unit=heimdall-bridge-heartbeat.service
+
+[Install]
+WantedBy=timers.target
